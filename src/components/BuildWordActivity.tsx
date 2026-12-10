@@ -4,11 +4,13 @@ import {
   appendSyllableIndex,
   evaluateBuildWordAnswer,
   FeedbackResult,
+  getSpokenSyllableText,
   removeSyllablePosition,
 } from '../game/engine';
 import { speakPortuguese, stopSpeech } from '../utils/speech';
 import { ActivityShell } from './ActivityShell';
 import { ActivityIllustration, IconCheckCircle, IconClear } from './Illustrations';
+import { OptionAudioButton } from './OptionAudioButton';
 
 interface BuildWordActivityProps {
   audioEnabled: boolean;
@@ -26,6 +28,7 @@ export const BuildWordActivity: React.FC<BuildWordActivityProps> = ({
   const [feedback, setFeedback] = useState<FeedbackResult | null>(null);
   const [hintVisible, setHintVisible] = useState(false);
   const [isSpeaking, setIsSpeaking] = useState(false);
+  const [speakingSyllableIdx, setSpeakingSyllableIdx] = useState<number | null>(null);
   const [speechNotice, setSpeechNotice] = useState<string | null>(null);
 
   const theme = ACTIVITY_THEMES['monte-a-palavra'];
@@ -42,24 +45,39 @@ export const BuildWordActivity: React.FC<BuildWordActivityProps> = ({
     if (!audioEnabled) {
       stopSpeech();
       setIsSpeaking(false);
-    } else {
+      setSpeakingSyllableIdx(null);
       setSpeechNotice(null);
     }
   }, [audioEnabled]);
 
   const handleListen = () => {
+    if (!audioEnabled) return;
     setSpeechNotice(null);
+    setSpeakingSyllableIdx(null);
     const result = speakPortuguese(
       question.spokenText,
       audioEnabled,
       () => setIsSpeaking(true),
       () => setIsSpeaking(false)
     );
-    if (result === 'muted') {
+    if (result === 'unsupported') {
       setSpeechNotice(
-        'O áudio está desligado. Use o botão "Ativar áudio" no cabeçalho se quiser ouvir a palavra.'
+        'Este navegador não oferece leitura em voz alta, mas você pode montar todas as palavras pela imagem.'
       );
-    } else if (result === 'unsupported') {
+    }
+  };
+
+  const handleSpeakSyllable = (syllable: string, idx: number) => {
+    if (!audioEnabled) return;
+    setSpeechNotice(null);
+    setIsSpeaking(false);
+    const result = speakPortuguese(
+      getSpokenSyllableText(syllable),
+      audioEnabled,
+      () => setSpeakingSyllableIdx(idx),
+      () => setSpeakingSyllableIdx((prev) => (prev === idx ? null : prev))
+    );
+    if (result === 'unsupported') {
       setSpeechNotice(
         'Este navegador não oferece leitura em voz alta, mas você pode montar todas as palavras pela imagem.'
       );
@@ -94,6 +112,7 @@ export const BuildWordActivity: React.FC<BuildWordActivityProps> = ({
     if (isSolved) return;
     stopSpeech();
     setIsSpeaking(false);
+    setSpeakingSyllableIdx(null);
     const result = evaluateBuildWordAnswer(question, selectedIndices);
     setFeedback(result);
   };
@@ -101,6 +120,7 @@ export const BuildWordActivity: React.FC<BuildWordActivityProps> = ({
   const handleAdvance = () => {
     stopSpeech();
     setIsSpeaking(false);
+    setSpeakingSyllableIdx(null);
     if (isLast) {
       onAnnounce('Atividade Monte a palavra concluída.');
       onComplete();
@@ -136,35 +156,45 @@ export const BuildWordActivity: React.FC<BuildWordActivityProps> = ({
       isLastQuestion={isLast}
       answersSection={
         <div className="space-y-4">
-          {/* Syllable selection buttons */}
+          {/* Syllable selection buttons with separate option audio buttons */}
           <div
             role="group"
             aria-label="Sílabas disponíveis"
-            className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4"
+            className={`grid grid-cols-1 gap-2.5 sm:gap-3.5 ${
+              question.shuffledSyllables.length === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-3'
+            }`}
           >
             {question.shuffledSyllables.map((syllable, idx) => {
               const isUsed = selectedIndices.includes(idx);
               return (
-                <button
-                  key={`${question.id}-syl-${idx}`}
-                  type="button"
-                  onClick={() => handlePickSyllable(idx)}
-                  disabled={isUsed || isSolved}
-                  aria-label={`Selecionar sílaba ${syllable}`}
-                  aria-pressed={isUsed}
-                  className={`flex min-h-[64px] flex-col items-center justify-center rounded-2xl border-2 px-4 py-3 text-[1.35rem] font-bold tracking-wider transition-colors ${
-                    isUsed
-                      ? 'border-dashed border-[#B0D4C8] bg-[#E6F2EE]/55 text-[#4D5B62]/65 cursor-not-allowed'
-                      : `border-[#DDD8CD] bg-[#FFFDF8] text-[#263238] ${theme.hoverBorder} ${theme.hoverBg}`
-                  }`}
-                >
-                  <span>{syllable}</span>
-                  {isUsed && (
-                    <span className="mt-0.5 text-[0.72rem] font-medium tracking-normal text-[#4D5B62]">
-                      Escolhida
-                    </span>
-                  )}
-                </button>
+                <div key={`${question.id}-syl-${idx}`} className="flex items-stretch gap-2">
+                  <button
+                    type="button"
+                    onClick={() => handlePickSyllable(idx)}
+                    disabled={isUsed || isSolved}
+                    aria-label={`Selecionar sílaba ${syllable}`}
+                    aria-pressed={isUsed}
+                    className={`flex min-h-[60px] flex-1 flex-col items-center justify-center rounded-2xl border-2 px-4 py-3 text-[1.32rem] font-bold tracking-wider transition-colors sm:min-h-[66px] ${
+                      isUsed
+                        ? 'cursor-not-allowed border-dashed border-[#B0D4C8] bg-[#E6F2EE]/55 text-[#4D5B62]/65'
+                        : `border-[#DDD8CD] bg-[#FFFDF8] text-[#263238] ${theme.hoverBorder} ${theme.hoverBg}`
+                    }`}
+                  >
+                    <span>{syllable}</span>
+                    {isUsed && (
+                      <span className="mt-0.5 text-[0.72rem] font-medium tracking-normal text-[#4D5B62]">
+                        Escolhida
+                      </span>
+                    )}
+                  </button>
+                  <OptionAudioButton
+                    activityId="monte-a-palavra"
+                    baseAriaLabel={`Ouvir sílaba ${syllable}`}
+                    audioEnabled={audioEnabled}
+                    isSpeaking={speakingSyllableIdx === idx}
+                    onSpeak={() => handleSpeakSyllable(syllable, idx)}
+                  />
+                </div>
               );
             })}
           </div>

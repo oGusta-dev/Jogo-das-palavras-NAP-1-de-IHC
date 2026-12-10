@@ -48,6 +48,51 @@ export function getAudioToggleLabel(audioEnabled: boolean): string {
   return audioEnabled ? 'Desligar áudio' : 'Ativar áudio';
 }
 
+const PORTUGUESE_LETTER_NAMES: Record<string, string> = {
+  A: 'a',
+  B: 'bê',
+  C: 'cê',
+  D: 'dê',
+  E: 'é',
+  F: 'éfe',
+  G: 'gê',
+  H: 'agá',
+  I: 'i',
+  J: 'jóta',
+  K: 'cá',
+  L: 'éle',
+  M: 'ême',
+  N: 'êne',
+  O: 'ó',
+  P: 'pê',
+  Q: 'quê',
+  R: 'érre',
+  S: 'ésse',
+  T: 'tê',
+  U: 'u',
+  V: 'vê',
+  W: 'dáblio',
+  X: 'xis',
+  Y: 'ípsilon',
+  Z: 'zê',
+};
+
+export function getSpokenLetterName(letter: string): string {
+  const key = letter.trim().toUpperCase();
+  return PORTUGUESE_LETTER_NAMES[key] ?? key.toLocaleLowerCase('pt-BR');
+}
+
+export function getSpokenSyllableText(syllable: string): string {
+  return syllable.trim().toLocaleLowerCase('pt-BR');
+}
+
+export function getOptionAudioAriaLabel(baseLabel: string, audioEnabled: boolean): string {
+  if (audioEnabled) {
+    return baseLabel;
+  }
+  return `${baseLabel} (áudio desligado; ative o áudio no cabeçalho para ouvir)`;
+}
+
 export function evaluateSoundLetterAnswer(
   question: SoundLetterQuestion,
   chosenLetter: string,

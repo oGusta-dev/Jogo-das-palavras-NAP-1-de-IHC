@@ -14,8 +14,11 @@ import {
   evaluateSoundLetterAnswer,
   formatProgressLabel,
   getAudioToggleLabel,
+  getOptionAudioAriaLabel,
   getOtherActivities,
   getProgressPercent,
+  getSpokenLetterName,
+  getSpokenSyllableText,
   parseInitialActivityFromSearch,
   removeSyllablePosition,
   stepTextScale,
@@ -33,9 +36,59 @@ test('each minigame has at least 3 Brazilian Portuguese examples and distinct co
   }
 });
 
-test('audio toggle label clearly communicates the available action', () => {
+test('audio toggle label and option audio helpers format accessible labels and pt-BR speech cleanly', () => {
   assert.equal(getAudioToggleLabel(true), 'Desligar áudio');
   assert.equal(getAudioToggleLabel(false), 'Ativar áudio');
+  assert.equal(getSpokenLetterName('C'), 'cê');
+  assert.equal(getSpokenLetterName('M'), 'ême');
+  assert.equal(getSpokenLetterName('P'), 'pê');
+  assert.equal(getSpokenSyllableText('FÉ'), 'fé');
+  assert.equal(getSpokenSyllableText('SA'), 'sa');
+  assert.equal(getOptionAudioAriaLabel('Ouvir letra C', true), 'Ouvir letra C');
+  assert.match(
+    getOptionAudioAriaLabel('Ouvir letra C', false),
+    /áudio desligado; ative o áudio no cabeçalho/
+  );
+});
+
+test('hints across all three minigames guide reasoning without spoiling the answer', () => {
+  const hasWholeWord = (text: string, token: string) =>
+    new RegExp(`(?<![\\p{L}\\p{N}])${token}(?![\\p{L}\\p{N}])`, 'u').test(text);
+
+  for (const q of SOUND_LETTER_QUESTIONS) {
+    const upperHint = q.hint.toUpperCase();
+    assert.equal(upperHint.includes(q.word), false, `Som e letra hint leaked word ${q.word}`);
+    assert.equal(
+      hasWholeWord(upperHint, q.correctLetter),
+      false,
+      `Som e letra hint named letter ${q.correctLetter}`
+    );
+  }
+
+  for (const q of BUILD_WORD_QUESTIONS) {
+    const upperHint = q.hint.toUpperCase();
+    assert.equal(
+      upperHint.includes(q.targetWord),
+      false,
+      `Monte a palavra hint leaked target word ${q.targetWord}`
+    );
+    for (const syl of q.correctSyllables) {
+      assert.equal(
+        hasWholeWord(upperHint, syl),
+        false,
+        `Monte a palavra hint leaked syllable ${syl}`
+      );
+    }
+  }
+
+  for (const q of DAILY_READING_QUESTIONS) {
+    const correctOption = q.options[q.correctIndex].toLowerCase();
+    assert.equal(
+      q.hint.toLowerCase().includes(correctOption),
+      false,
+      `Leitura hint leaked answer "${correctOption}"`
+    );
+  }
 });
 
 test('Som e letra hides written word on wrong answer with audio on, and explains sound-letter link on success', () => {

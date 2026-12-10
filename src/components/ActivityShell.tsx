@@ -109,6 +109,7 @@ export const ActivityShell: React.FC<ActivityShellProps> = ({
             </button>
           ) : (
             <p
+              id="status-audio-desligado"
               role="status"
               className="flex items-start gap-2 text-[0.88rem] leading-snug text-[#4D5B62]"
             >
