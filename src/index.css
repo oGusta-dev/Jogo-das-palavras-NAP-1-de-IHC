@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+:root {
+  --paper-bg: #F8F5ED;
+  --card-surface: #FFFDF8;
+  --surface-subtle: #F2EDE1;
+  --ink-primary: #263238;
+  --ink-secondary: #4D5B62;
+  --border-notebook: #DDD8CD;
+
+  /* Activity 1: Som e letra (Azul) */
+  --blue-strong: #255B8A;
+  --blue-hover: #1C476D;
+  --blue-soft: #EAF2F8;
+  --blue-border: #B7CFE3;
+
+  /* Activity 2: Monte a palavra (Verde) */
+  --green-strong: #235D52;
+  --green-hover: #1A4840;
+  --green-soft: #E6F2EE;
+  --green-border: #B0D4C8;
+
+  /* Activity 3: Leitura do cotidiano (Coral) */
+  --coral-accent: #C7644E;
+  --coral-strong: #A3422E;
+  --coral-hover: #883423;
+  --coral-soft: #FBEFEA;
+  --coral-border: #E7BFB4;
+
+  /* Dicas e recompensas visuais (Amarelo-ocre) */
+  --ochre-accent: #D5A746;
+  --ochre-text: #7A5812;
+  --ochre-soft: #FBF4E1;
+  --ochre-border: #DFBE74;
+
+  --font-system-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", "Liberation Sans", Roboto, Arial, sans-serif;
+  --base-font-size: 18px;
+}
+
+html {
+  font-family: var(--font-system-sans);
+  font-size: var(--base-font-size);
+  background-color: var(--paper-bg);
+  color: var(--ink-primary);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--paper-bg);
+  color: var(--ink-primary);
+  overflow-x: hidden;
+}
+
+/* High-visibility accessible focus rings across all interactive controls */
+:focus-visible {
+  outline: 3px solid var(--green-strong);
+  outline-offset: 3px;
+}
+
+/* Subtle notebook card shadow */
+.notebook-card {
+  background-color: var(--card-surface);
+  border: 1px solid var(--border-notebook);
+  box-shadow: 0 2px 6px rgba(38, 50, 56, 0.05);
+}
+
+/* Subtle lined paper texture for reading notes */
+.lined-note {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(1.75rem - 1px),
+    rgba(221, 216, 205, 0.55) calc(1.75rem - 1px),
+    rgba(221, 216, 205, 0.55) 1.75rem
+  );
+  background-position: 0 0.35rem;
+}
+
+/* Respect device reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

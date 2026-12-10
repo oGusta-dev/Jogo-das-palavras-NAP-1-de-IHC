@@ -1,0 +1,118 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  ACTIVITY_THEMES,
+  BUILD_WORD_QUESTIONS,
+  DAILY_READING_QUESTIONS,
+  SOUND_LETTER_QUESTIONS,
+} from '../data/activities';
+import {
+  appendSyllableIndex,
+  assembleWordFromIndices,
+  evaluateBuildWordAnswer,
+  evaluateDailyReadingAnswer,
+  evaluateSoundLetterAnswer,
+  formatProgressLabel,
+  getAudioToggleLabel,
+  getOtherActivities,
+  getProgressPercent,
+  parseInitialActivityFromSearch,
+  removeSyllablePosition,
+  stepTextScale,
+} from './engine';
+
+test('each minigame has at least 3 Brazilian Portuguese examples and distinct color themes', () => {
+  assert.ok(SOUND_LETTER_QUESTIONS.length >= 3);
+  assert.ok(BUILD_WORD_QUESTIONS.length >= 3);
+  assert.ok(DAILY_READING_QUESTIONS.length >= 3);
+  assert.equal(ACTIVITY_THEMES['som-e-letra'].colorName, 'azul');
+  assert.equal(ACTIVITY_THEMES['monte-a-palavra'].colorName, 'verde');
+  assert.equal(ACTIVITY_THEMES['leitura-cotidiano'].colorName, 'coral');
+  for (const q of SOUND_LETTER_QUESTIONS) {
+    assert.ok(q.syllableGuide.length > 0);
+  }
+});
+
+test('audio toggle label clearly communicates the available action', () => {
+  assert.equal(getAudioToggleLabel(true), 'Desligar áudio');
+  assert.equal(getAudioToggleLabel(false), 'Ativar áudio');
+});
+
+test('Som e letra evaluates right and wrong letters respectfully', () => {
+  const casa = SOUND_LETTER_QUESTIONS[0];
+  const right = evaluateSoundLetterAnswer(casa, 'C');
+  assert.equal(right.status, 'correct');
+  assert.equal(right.canAdvance, true);
+  assert.equal(right.suggestHint, false);
+
+  const wrong = evaluateSoundLetterAnswer(casa, 'M');
+  assert.equal(wrong.status, 'incorrect');
+  assert.equal(wrong.canAdvance, false);
+  assert.equal(wrong.suggestHint, true);
+});
+
+test('Monte a palavra syllable selection, removal, and CASA evaluation', () => {
+  const casa = BUILD_WORD_QUESTIONS[0]; // shuffled: ['SA', 'CA']
+  let selected: number[] = [];
+
+  // Select wrong order first: SA then CA
+  selected = appendSyllableIndex(selected, 0, 2);
+  selected = appendSyllableIndex(selected, 0, 2); // duplicate ignored
+  assert.deepEqual(selected, [0]);
+
+  selected = appendSyllableIndex(selected, 1, 2);
+  assert.equal(assembleWordFromIndices(casa.shuffledSyllables, selected), 'SACA');
+
+  const wrong = evaluateBuildWordAnswer(casa, selected);
+  assert.equal(wrong.status, 'incorrect');
+  assert.equal(wrong.canAdvance, false);
+  assert.equal(wrong.suggestHint, true);
+
+  // Remove first slot and rebuild correctly: CA (index 1) + SA (index 0)
+  selected = removeSyllablePosition(selected, 0);
+  assert.deepEqual(selected, [1]);
+  selected = appendSyllableIndex(selected, 0, 2);
+  assert.equal(assembleWordFromIndices(casa.shuffledSyllables, selected), 'CASA');
+
+  const right = evaluateBuildWordAnswer(casa, selected);
+  assert.equal(right.status, 'correct');
+  assert.equal(right.canAdvance, true);
+  assert.match(right.message, /CA \+ SA forma CASA/);
+});
+
+test('Monte a palavra rejects incomplete submission without advancing', () => {
+  const janela = BUILD_WORD_QUESTIONS[2]; // 3 syllables
+  const incomplete = evaluateBuildWordAnswer(janela, [1]);
+  assert.equal(incomplete.status, 'incorrect');
+  assert.equal(incomplete.canAdvance, false);
+});
+
+test('Leitura do cotidiano evaluates correct and incorrect choices', () => {
+  const posto = DAILY_READING_QUESTIONS[0];
+  const wrong = evaluateDailyReadingAnswer(posto, 2);
+  assert.equal(wrong.status, 'incorrect');
+  assert.equal(wrong.canAdvance, false);
+  assert.equal(wrong.suggestHint, true);
+
+  const right = evaluateDailyReadingAnswer(posto, 0);
+  assert.equal(right.status, 'correct');
+  assert.equal(right.canAdvance, true);
+});
+
+test('text scale stepping stays within accessible bounds', () => {
+  assert.equal(stepTextScale(18, 'up'), 20);
+  assert.equal(stepTextScale(24, 'up'), 24);
+  assert.equal(stepTextScale(18, 'down'), 16);
+  assert.equal(stepTextScale(16, 'down'), 16);
+});
+
+test('progress label, percentage, other activities, and query parsing', () => {
+  assert.equal(formatProgressLabel(1, 4), 'Questão 2 de 4');
+  assert.equal(getProgressPercent(0, 4, false), 0);
+  assert.equal(getProgressPercent(0, 4, true), 25);
+  assert.equal(getProgressPercent(3, 4, true), 100);
+  assert.deepEqual(getOtherActivities('som-e-letra'), ['monte-a-palavra', 'leitura-cotidiano']);
+  assert.equal(parseInitialActivityFromSearch('?autostart=1'), 'som-e-letra');
+  assert.equal(parseInitialActivityFromSearch('?activity=monte-a-palavra'), 'monte-a-palavra');
+  assert.equal(parseInitialActivityFromSearch(''), null);
+});
