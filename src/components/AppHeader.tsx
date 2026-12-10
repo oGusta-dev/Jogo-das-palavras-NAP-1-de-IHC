@@ -42,7 +42,7 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
   const audioActionLabel = getAudioToggleLabel(audioEnabled);
 
   return (
-    <header className="sticky top-0 z-30 w-full border-b border-[#DDD8CD] bg-[#FFFDF8]/95 backdrop-blur-xs">
+    <header className="w-full border-b border-[#DDD8CD] bg-[#FFFDF8]">
       <a
         href="#conteudo-principal"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-[#235D52] focus:px-4 focus:py-2 focus:text-[#FFFDF8] focus:font-semibold"
@@ -50,15 +50,15 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
         Pular para o conteúdo principal
       </a>
 
-      <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-2.5 px-4 py-2.5 sm:px-6 sm:py-3.5">
+      <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-2.5 px-4 py-2.5 sm:px-6 sm:py-3">
         {/* Left zone: Brand on Home, or Back to Menu + Activity Title with themed icon */}
-        <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
+        <div className="flex min-w-0 items-center gap-2 sm:gap-3">
           {activeTitle && activeTheme && activeActivityId ? (
             <>
               <button
                 type="button"
                 onClick={onGoHome}
-                className={`inline-flex min-h-[40px] shrink-0 items-center gap-2 rounded-xl border border-[#DDD8CD] bg-[#F8F5ED] px-3 py-1.5 text-[0.86rem] font-semibold text-[#263238] transition-colors whitespace-nowrap ${activeTheme.hoverBorder} ${activeTheme.hoverBg}`}
+                className={`inline-flex min-h-[42px] shrink-0 items-center gap-1.5 rounded-xl border border-[#DDD8CD] bg-[#F8F5ED] px-3 py-1.5 text-[0.86rem] font-semibold text-[#263238] transition-colors whitespace-nowrap ${activeTheme.hoverBorder} ${activeTheme.hoverBg}`}
               >
                 <IconArrowLeft className="h-4 w-4 shrink-0" />
                 <span>Voltar ao menu</span>

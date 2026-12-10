@@ -58,10 +58,10 @@ export const ActivityShell: React.FC<ActivityShellProps> = ({
   return (
     <main
       id="conteudo-principal"
-      className="mx-auto flex w-full max-w-3xl flex-1 flex-col px-4 py-5 sm:px-6 sm:py-6"
+      className="mx-auto flex w-full max-w-3xl flex-1 flex-col px-4 py-3.5 sm:px-6 sm:py-6"
     >
       {/* Progress bar row in the activity's signature color */}
-      <div className="mb-4">
+      <div className="mb-3 sm:mb-4">
         <div className="mb-1.5 flex items-center justify-between gap-4 text-[0.88rem]">
           <span className={`font-bold tabular-nums ${theme.strongText}`}>{progressText}</span>
           <span className="text-[#4D5B62] tabular-nums">{progressPercent}% concluído</span>
@@ -84,7 +84,7 @@ export const ActivityShell: React.FC<ActivityShellProps> = ({
       {/* Central focal area: high-contrast reading card with secondary support actions */}
       <section
         aria-labelledby="instrucao-questao"
-        className="notebook-card rounded-2xl p-5 sm:p-6"
+        className="notebook-card rounded-2xl p-4 sm:p-6"
       >
         <h1
           id="instrucao-questao"
@@ -94,34 +94,34 @@ export const ActivityShell: React.FC<ActivityShellProps> = ({
         </h1>
 
         {/* Main word / illustration / everyday text */}
-        <div className="mt-4">{children}</div>
+        <div className="mt-3.5 sm:mt-4">{children}</div>
 
-        {/* Secondary actions directly near the prompt: Listen & Hint */}
-        <div className="mt-4 grid grid-cols-2 gap-2.5 border-t border-[#ECE7DC] pt-4 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
-          <button
-            type="button"
-            onClick={onListen}
-            className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border px-3.5 py-2 text-[0.88rem] font-semibold transition-colors ${
-              audioEnabled
-                ? `border-[#DDD8CD] bg-[#F8F5ED] text-[#263238] ${theme.hoverBorder} ${theme.hoverBg}`
-                : 'border-[#DDD8CD] bg-[#F2EDE1]/70 text-[#4D5B62] hover:bg-[#EFE9DB]'
-            }`}
-          >
-            {audioEnabled ? (
+        {/* Secondary actions directly near the prompt: Listen (when audio ON) or Status message (when audio OFF) + Hint */}
+        <div className="mt-4 flex flex-col gap-2.5 border-t border-[#ECE7DC] pt-3.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-3 sm:pt-4">
+          {audioEnabled ? (
+            <button
+              type="button"
+              onClick={onListen}
+              className={`inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl border border-[#DDD8CD] bg-[#F8F5ED] px-4 py-2.5 text-[0.9rem] font-semibold text-[#263238] transition-colors sm:w-auto ${theme.hoverBorder} ${theme.hoverBg}`}
+            >
               <IconVolumeOn className={`h-4 w-4 shrink-0 ${theme.strongText}`} />
-            ) : (
-              <IconVolumeOff className="h-4 w-4 shrink-0 text-[#4D5B62]" />
-            )}
-            <span>
-              {!audioEnabled ? 'Áudio desligado' : isSpeaking ? 'Lendo...' : listenLabel}
-            </span>
-          </button>
+              <span>{isSpeaking ? 'Lendo...' : listenLabel}</span>
+            </button>
+          ) : (
+            <p
+              role="status"
+              className="flex items-start gap-2 text-[0.88rem] leading-snug text-[#4D5B62]"
+            >
+              <IconVolumeOff className="mt-0.5 h-4 w-4 shrink-0 text-[#4D5B62]" />
+              <span>Áudio desligado. Use o botão no cabeçalho para ativá-lo.</span>
+            </p>
+          )}
 
           <button
             type="button"
             onClick={onToggleHint}
             aria-expanded={hintVisible}
-            className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border px-3.5 py-2 text-[0.88rem] font-semibold transition-colors ${
+            className={`inline-flex min-h-[46px] w-full shrink-0 items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-[0.9rem] font-semibold transition-colors sm:w-auto ${
               hintVisible
                 ? 'border-[#D5A746] bg-[#FBF4E1] text-[#263238]'
                 : 'border-[#DFBE74] bg-[#FBF4E1]/55 text-[#263238] hover:border-[#D5A746] hover:bg-[#FBF4E1]'
@@ -132,8 +132,8 @@ export const ActivityShell: React.FC<ActivityShellProps> = ({
           </button>
         </div>
 
-        {/* Optional polite notice if speech is muted or unsupported */}
-        {speechNotice && (
+        {/* Optional polite notice if speech is unsupported */}
+        {audioEnabled && speechNotice && (
           <p
             role="status"
             className="mt-3 rounded-xl border border-[#DDD8CD] bg-[#F8F5ED] px-4 py-2 text-[0.86rem] text-[#4D5B62]"

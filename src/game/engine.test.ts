@@ -38,17 +38,29 @@ test('audio toggle label clearly communicates the available action', () => {
   assert.equal(getAudioToggleLabel(false), 'Ativar áudio');
 });
 
-test('Som e letra evaluates right and wrong letters respectfully', () => {
+test('Som e letra hides written word on wrong answer with audio on, and explains sound-letter link on success', () => {
   const casa = SOUND_LETTER_QUESTIONS[0];
-  const right = evaluateSoundLetterAnswer(casa, 'C');
+  const right = evaluateSoundLetterAnswer(casa, 'C', true);
   assert.equal(right.status, 'correct');
   assert.equal(right.canAdvance, true);
   assert.equal(right.suggestHint, false);
+  assert.match(right.message, /CASA/);
+  assert.match(right.message, /CA · SA/);
 
-  const wrong = evaluateSoundLetterAnswer(casa, 'M');
-  assert.equal(wrong.status, 'incorrect');
-  assert.equal(wrong.canAdvance, false);
-  assert.equal(wrong.suggestHint, true);
+  const wrongWithAudio = evaluateSoundLetterAnswer(casa, 'M', true);
+  assert.equal(wrongWithAudio.status, 'incorrect');
+  assert.equal(wrongWithAudio.canAdvance, false);
+  assert.equal(wrongWithAudio.suggestHint, true);
+  assert.equal(wrongWithAudio.message.includes(casa.word), false);
+
+  const wrongSilent = evaluateSoundLetterAnswer(casa, 'M', false);
+  assert.equal(wrongSilent.status, 'incorrect');
+  assert.match(wrongSilent.message, /CASA/);
+
+  for (const q of SOUND_LETTER_QUESTIONS) {
+    assert.equal(q.hint.toUpperCase().includes(q.word), false);
+    assert.ok(q.soundExplanation.length > 0);
+  }
 });
 
 test('Monte a palavra syllable selection, removal, and CASA evaluation', () => {

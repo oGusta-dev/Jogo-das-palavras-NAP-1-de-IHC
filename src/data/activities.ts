@@ -98,6 +98,7 @@ export interface SoundLetterQuestion {
   id: string;
   word: string;
   syllableGuide: string;
+  soundExplanation: string;
   spokenText: string;
   correctLetter: string;
   options: [string, string, string];
@@ -167,10 +168,12 @@ export const SOUND_LETTER_QUESTIONS: SoundLetterQuestion[] = [
     id: 'sl-casa',
     word: 'CASA',
     syllableGuide: 'CA · SA',
-    spokenText: 'Casa. Com qual letra começa a palavra casa?',
+    soundExplanation:
+      'A palavra CASA (CA · SA) começa com a letra C, que forma o som inicial firme de CA.',
+    spokenText: 'Casa. Qual letra representa o som inicial da palavra casa?',
     correctLetter: 'C',
     options: ['C', 'M', 'P'],
-    hint: 'Observe o começo de CA · SA. É a mesma letra de café e caminho.',
+    hint: 'Fale devagar o nome do lugar onde moramos e preste atenção ao primeiro som firme, antes da vogal A.',
     illustration: 'house',
     illustrationAlt: 'Desenho simples e colorido de uma casa com telhado, porta e janela.',
   },
@@ -178,10 +181,12 @@ export const SOUND_LETTER_QUESTIONS: SoundLetterQuestion[] = [
     id: 'sl-bola',
     word: 'BOLA',
     syllableGuide: 'BO · LA',
-    spokenText: 'Bola. Com qual letra começa a palavra bola?',
+    soundExplanation:
+      'A palavra BOLA (BO · LA) começa com a letra B, que forma o som inicial de BO quando os lábios se juntam.',
+    spokenText: 'Bola. Qual letra representa o som inicial da palavra bola?',
     correctLetter: 'B',
     options: ['D', 'B', 'T'],
-    hint: 'No início de BO · LA, os lábios se fecham. É a mesma letra de bolo e banco.',
+    hint: 'Diga o nome do objeto de jogo devagar. Perceba que os lábios se fecham juntos bem no comecinho, antes do som de O.',
     illustration: 'ball',
     illustrationAlt: 'Desenho simples e colorido de uma bola com gomos.',
   },
@@ -189,10 +194,12 @@ export const SOUND_LETTER_QUESTIONS: SoundLetterQuestion[] = [
     id: 'sl-panela',
     word: 'PANELA',
     syllableGuide: 'PA · NE · LA',
-    spokenText: 'Panela. Com qual letra começa a palavra panela?',
+    soundExplanation:
+      'A palavra PANELA (PA · NE · LA) começa com a letra P, que forma o som inicial curto de PA.',
+    spokenText: 'Panela. Qual letra representa o som inicial da palavra panela?',
     correctLetter: 'P',
     options: ['F', 'V', 'P'],
-    hint: 'O início de PA · NE · LA tem o mesmo som firme de pão e papel.',
+    hint: 'Fale devagar o nome do utensílio usado para cozinhar. Repare no som curto que solta um leve sopro pelos lábios no começo.',
     illustration: 'pot',
     illustrationAlt: 'Desenho simples e colorido de uma panela com tampa e duas alças.',
   },
@@ -200,10 +207,12 @@ export const SOUND_LETTER_QUESTIONS: SoundLetterQuestion[] = [
     id: 'sl-mesa',
     word: 'MESA',
     syllableGuide: 'ME · SA',
-    spokenText: 'Mesa. Com qual letra começa a palavra mesa?',
+    soundExplanation:
+      'A palavra MESA (ME · SA) começa com a letra M, que forma o som inicial suave de ME.',
+    spokenText: 'Mesa. Qual letra representa o som inicial da palavra mesa?',
     correctLetter: 'M',
     options: ['L', 'M', 'N'],
-    hint: 'O início de ME · SA tem o mesmo som de mercado e manhã.',
+    hint: 'Fale devagar o nome do móvel da imagem. Perceba que os lábios se encostam suavemente formando um som contínuo no início.',
     illustration: 'table',
     illustrationAlt: 'Desenho simples e colorido de uma mesa retangular com quatro pés.',
   },

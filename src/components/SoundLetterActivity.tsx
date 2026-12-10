@@ -37,12 +37,12 @@ export const SoundLetterActivity: React.FC<SoundLetterActivityProps> = ({
     if (!audioEnabled) {
       stopSpeech();
       setIsSpeaking(false);
-    } else {
       setSpeechNotice(null);
     }
   }, [audioEnabled]);
 
   const handleListen = () => {
+    if (!audioEnabled) return;
     setSpeechNotice(null);
     const result = speakPortuguese(
       question.spokenText,
@@ -50,13 +50,9 @@ export const SoundLetterActivity: React.FC<SoundLetterActivityProps> = ({
       () => setIsSpeaking(true),
       () => setIsSpeaking(false)
     );
-    if (result === 'muted') {
+    if (result === 'unsupported') {
       setSpeechNotice(
-        'O áudio está desligado. Você pode continuar pela imagem e pela leitura em partes, ou clicar em "Ativar áudio" no cabeçalho.'
-      );
-    } else if (result === 'unsupported') {
-      setSpeechNotice(
-        'Este navegador não oferece leitura em voz alta. Use a imagem e a leitura em partes para responder normalmente.'
+        'Este navegador não oferece leitura em voz alta. Desligue o áudio no cabeçalho para usar a alternativa visual com a palavra escrita.'
       );
     }
   };
@@ -66,7 +62,7 @@ export const SoundLetterActivity: React.FC<SoundLetterActivityProps> = ({
     stopSpeech();
     setIsSpeaking(false);
     setSelectedLetter(letter);
-    const result = evaluateSoundLetterAnswer(question, letter);
+    const result = evaluateSoundLetterAnswer(question, letter, audioEnabled);
     setFeedback(result);
   };
 
@@ -89,13 +85,17 @@ export const SoundLetterActivity: React.FC<SoundLetterActivityProps> = ({
     );
   };
 
+  const instructionText = audioEnabled
+    ? 'Qual letra representa o som inicial da palavra que você ouviu?'
+    : 'Com qual letra começa esta palavra?';
+
   return (
     <ActivityShell
       activityId="som-e-letra"
       audioEnabled={audioEnabled}
       currentIndex={currentIndex}
       totalQuestions={SOUND_LETTER_QUESTIONS.length}
-      instruction="Com qual letra começa esta palavra?"
+      instruction={instructionText}
       listenLabel="Ouvir palavra"
       onListen={handleListen}
       isSpeaking={isSpeaking}
@@ -107,7 +107,11 @@ export const SoundLetterActivity: React.FC<SoundLetterActivityProps> = ({
       onAdvance={handleAdvance}
       isLastQuestion={isLast}
       answersSection={
-        <div className="grid grid-cols-3 gap-3 sm:gap-4" role="group" aria-label="Escolha a letra inicial">
+        <div
+          className="grid grid-cols-1 gap-2.5 sm:grid-cols-3 sm:gap-4"
+          role="group"
+          aria-label="Escolha a letra inicial"
+        >
           {question.options.map((letter) => {
             const isSelected = selectedLetter === letter;
             const isCorrectChoice = isSelected && feedback?.status === 'correct';
@@ -121,7 +125,7 @@ export const SoundLetterActivity: React.FC<SoundLetterActivityProps> = ({
                 disabled={isSolved && !isCorrectChoice}
                 aria-label={`Letra ${letter}`}
                 aria-pressed={isSelected}
-                className={`flex min-h-[76px] flex-col items-center justify-center gap-1 rounded-2xl border-2 px-4 py-3.5 transition-colors ${
+                className={`flex min-h-[58px] w-full flex-row items-center justify-center gap-2.5 rounded-2xl border-2 px-4 py-3 transition-colors sm:min-h-[76px] sm:flex-col sm:gap-1 sm:py-3.5 ${
                   isCorrectChoice
                     ? 'border-[#255B8A] bg-[#EAF2F8] text-[#1C476D]'
                     : isWrongChoice
@@ -129,16 +133,18 @@ export const SoundLetterActivity: React.FC<SoundLetterActivityProps> = ({
                       : `border-[#DDD8CD] bg-[#FFFDF8] text-[#263238] ${theme.hoverBorder} ${theme.hoverBg} disabled:opacity-50`
                 }`}
               >
-                <span className="text-[1.75rem] font-bold leading-none">{letter}</span>
+                <span className="text-[1.6rem] font-bold leading-none sm:text-[1.75rem]">
+                  {letter}
+                </span>
                 {isCorrectChoice && (
-                  <span className="inline-flex items-center gap-1 text-[0.78rem] font-semibold text-[#1C476D]">
-                    <IconCheckCircle className="h-3.5 w-3.5" />
+                  <span className="inline-flex items-center gap-1 text-[0.82rem] font-semibold text-[#1C476D]">
+                    <IconCheckCircle className="h-4 w-4 shrink-0" />
                     <span>Correta</span>
                   </span>
                 )}
                 {isWrongChoice && (
-                  <span className="inline-flex items-center gap-1 text-[0.78rem] font-semibold text-[#A3422E]">
-                    <IconInfoCircle className="h-3.5 w-3.5" />
+                  <span className="inline-flex items-center gap-1 text-[0.82rem] font-semibold text-[#A3422E]">
+                    <IconInfoCircle className="h-4 w-4 shrink-0" />
                     <span>Tente outra</span>
                   </span>
                 )}
@@ -148,53 +154,67 @@ export const SoundLetterActivity: React.FC<SoundLetterActivityProps> = ({
         </div>
       }
     >
-      {/* Blue-tinted stimulus area with clear visual alternative (illustration + word + syllable reading cue) */}
-      <div
-        className={`rounded-xl border p-5 sm:p-6 ${theme.softBg} ${theme.softBorder}`}
-      >
-        <div className="flex flex-col items-center gap-5 sm:flex-row sm:justify-center sm:gap-8">
-          <div className="rounded-xl border border-[#DDD8CD] bg-[#FFFDF8] p-3">
+      {/* Blue-tinted stimulus area: hides written word while audio is ON until answered correctly */}
+      <div className={`rounded-xl border p-4 sm:p-6 ${theme.softBg} ${theme.softBorder}`}>
+        <div className="flex flex-col items-center gap-4 sm:flex-row sm:justify-center sm:gap-8">
+          <div className="rounded-xl border border-[#DDD8CD] bg-[#FFFDF8] p-2.5 sm:p-3">
             <ActivityIllustration
               id={question.illustration}
               alt={question.illustrationAlt}
-              className="h-24 w-32 shrink-0"
+              className="h-20 w-28 shrink-0 sm:h-24 sm:w-32"
             />
           </div>
 
           <div className="text-center sm:text-left">
-            <p className={`text-[0.84rem] font-semibold ${theme.strongText}`}>
-              Observe a imagem e a palavra
-            </p>
-            <p
-              className="mt-1 text-[2.15rem] font-bold tracking-[0.14em] text-[#263238] sm:text-[2.45rem]"
-              aria-label={`Palavra: ${question.word}`}
-            >
-              {isSolved ? (
-                <>
+            {isSolved ? (
+              <>
+                <p className={`text-[0.84rem] font-semibold ${theme.strongText}`}>
+                  Palavra revelada
+                </p>
+                <p
+                  className="mt-1 text-[2rem] font-bold tracking-[0.14em] text-[#263238] sm:text-[2.35rem]"
+                  aria-label={`Palavra: ${question.word}`}
+                >
                   <span className="rounded-md bg-[#FFFDF8] px-1.5 text-[#1C476D] underline decoration-[#255B8A] decoration-2 underline-offset-4">
                     {question.word[0]}
                   </span>
                   <span>{question.word.slice(1)}</span>
-                </>
-              ) : (
-                question.word
-              )}
-            </p>
-            <p className="mt-1.5 text-[0.92rem] text-[#4D5B62]">
-              Leitura em partes:{' '}
-              <strong className="font-bold tracking-wide text-[#263238]">
-                {question.syllableGuide}
-              </strong>
-            </p>
+                </p>
+                <p className="mt-1.5 text-[0.92rem] text-[#263238]">
+                  Separação em sílabas:{' '}
+                  <strong className={`font-bold tracking-wide ${theme.strongText}`}>
+                    {question.syllableGuide}
+                  </strong>
+                </p>
+              </>
+            ) : audioEnabled ? (
+              <div className="max-w-sm">
+                <p className={`text-[0.88rem] font-bold ${theme.strongText}`}>
+                  Escute o som inicial
+                </p>
+                <p className="mt-1 text-[0.94rem] leading-relaxed text-[#263238]">
+                  Use o botão <strong>Ouvir palavra</strong> abaixo e observe a imagem para
+                  identificar com qual letra a palavra começa.
+                </p>
+              </div>
+            ) : (
+              <>
+                <p className={`text-[0.84rem] font-bold ${theme.strongText}`}>
+                  Alternativa visual (sem áudio)
+                </p>
+                <p
+                  className="mt-1 text-[2rem] font-bold tracking-[0.14em] text-[#263238] sm:text-[2.35rem]"
+                  aria-label={`Palavra: ${question.word}`}
+                >
+                  {question.word}
+                </p>
+                <p className="mt-1 text-[0.88rem] text-[#4D5B62]">
+                  Observe a imagem e a primeira letra da palavra escrita acima.
+                </p>
+              </>
+            )}
           </div>
         </div>
-
-        {!audioEnabled && (
-          <p className="mt-4 border-t border-[#B7CFE3]/70 pt-3 text-center text-[0.86rem] text-[#1C476D] sm:text-left">
-            Modo sem áudio ativo: use a ilustração, a palavra escrita e a leitura em partes acima
-            para identificar a letra inicial.
-          </p>
-        )}
       </div>
     </ActivityShell>
   );

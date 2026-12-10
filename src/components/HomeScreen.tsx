@@ -12,7 +12,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   completedActivities,
 }) => {
   return (
-    <main id="conteudo-principal" className="mx-auto w-full max-w-5xl flex-1 px-4 py-8 sm:px-6 sm:py-10">
+    <main id="conteudo-principal" className="mx-auto w-full max-w-5xl flex-1 px-4 py-5 sm:px-6 sm:py-10">
       {/* Intro section */}
       <section aria-labelledby="titulo-inicio" className="max-w-3xl">
         <p className="text-[0.88rem] font-semibold text-[#235D52]">
@@ -20,19 +20,19 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         </p>
         <h1
           id="titulo-inicio"
-          className="mt-2 text-[1.9rem] font-bold leading-tight tracking-tight text-[#263238] sm:text-[2.25rem]"
+          className="mt-1.5 text-[1.75rem] font-bold leading-tight tracking-tight text-[#263238] sm:mt-2 sm:text-[2.25rem]"
           style={{ textWrap: 'balance' }}
         >
           Pratique leitura e escrita com calma, no seu próprio ritmo.
         </h1>
-        <p className="mt-3 text-[1rem] leading-relaxed text-[#4D5B62]">
+        <p className="mt-2.5 text-[1rem] leading-relaxed text-[#4D5B62] sm:mt-3">
           Escolha uma das três atividades abaixo para relacionar sons e letras, montar palavras com
           sílabas ou ler placas, listas e recados do dia a dia.
         </p>
       </section>
 
       {/* Subtle hairline divider */}
-      <hr className="my-7 border-t border-[#DDD8CD]" />
+      <hr className="my-5 border-t border-[#DDD8CD] sm:my-7" />
 
       {/* Activity cards grid: 3 columns on desktop/tablet, 1 column on mobile */}
       <section aria-label="Atividades disponíveis">

@@ -50,22 +50,33 @@ export function getAudioToggleLabel(audioEnabled: boolean): string {
 
 export function evaluateSoundLetterAnswer(
   question: SoundLetterQuestion,
-  chosenLetter: string
+  chosenLetter: string,
+  audioEnabled = true
 ): FeedbackResult {
   if (chosenLetter.toUpperCase() === question.correctLetter.toUpperCase()) {
     return {
       status: 'correct',
       title: 'Muito bem!',
-      message: `A palavra ${question.word} começa com a letra ${question.correctLetter}.`,
+      message: question.soundExplanation,
       canAdvance: true,
       suggestHint: false,
+    };
+  }
+
+  if (audioEnabled) {
+    return {
+      status: 'incorrect',
+      title: 'Quase lá. Vamos tentar outra vez?',
+      message: `Você escolheu a letra ${chosenLetter}, mas a palavra ouvida começa com outro som. Ouça novamente ou peça uma dica.`,
+      canAdvance: false,
+      suggestHint: true,
     };
   }
 
   return {
     status: 'incorrect',
     title: 'Quase lá. Vamos tentar outra vez?',
-    message: `Você escolheu a letra ${chosenLetter}, mas ${question.word} começa com outro som. Você pode ouvir a palavra ou ver a dica.`,
+    message: `Você escolheu a letra ${chosenLetter}, mas a palavra ${question.word} começa com outra letra. Observe o início da palavra ou peça uma dica.`,
     canAdvance: false,
     suggestHint: true,
   };
