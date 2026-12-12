@@ -1,0 +1,1727 @@
+/* ==========================================================================
+   Palavra em Jogo — Folha de estilos estática (CSS puro)
+   Identidade de caderno acolhedor em papel claro, alto contraste e cores
+   consistentes para cada minijogo.
+   ========================================================================== */
+
+:root {
+  /* Cores base de papel e tinta */
+  --cor-papel: #F8F5ED;
+  --cor-cartao: #FFFDF8;
+  --cor-superficie-suave: #F2EDE1;
+  --cor-texto: #263238;
+  --cor-texto-secundario: #4D5B62;
+  --cor-borda: #DDD8CD;
+  --cor-divisoria-suave: #ECE7DC;
+
+  /* Minijogo 1: Som e letra (Azul) */
+  --azul-forte: #255B8A;
+  --azul-escuro: #1C476D;
+  --azul-ativo: #163A59;
+  --azul-claro: #EAF2F8;
+  --azul-borda: #B7CFE3;
+  --azul-trilha: #DCE8F2;
+
+  /* Minijogo 2: Monte a palavra (Verde) */
+  --verde-forte: #235D52;
+  --verde-escuro: #1A4840;
+  --verde-ativo: #153A33;
+  --verde-claro: #E6F2EE;
+  --verde-borda: #B0D4C8;
+  --verde-trilha: #D6EAE3;
+
+  /* Minijogo 3: Leitura do cotidiano (Coral) */
+  --coral-destaque: #C7644E;
+  --coral-forte: #A3422E;
+  --coral-escuro: #883423;
+  --coral-ativo: #71291B;
+  --coral-claro: #FBEFEA;
+  --coral-borda: #E7BFB4;
+  --coral-trilha: #F3DDD6;
+
+  /* Dicas e recompensas visuais (Amarelo-ocre) */
+  --ocre-destaque: #D5A746;
+  --ocre-texto: #7A5812;
+  --ocre-claro: #FBF4E1;
+  --ocre-borda: #DFBE74;
+  --ocre-hover: #F8E9C1;
+
+  /* Fonte do sistema (sem depender de fontes remotas) e tamanho ajustável */
+  --fonte-sistema: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "Noto Sans", "Liberation Sans", Roboto, Arial, sans-serif;
+  --tamanho-fonte-base: 18px;
+}
+
+/* Reset simples e previsível */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--fonte-sistema);
+  font-size: var(--tamanho-fonte-base);
+  background-color: var(--cor-papel);
+  color: var(--cor-texto);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--cor-papel);
+  color: var(--cor-texto);
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* Foco visível de alto contraste para navegação por teclado */
+:focus-visible {
+  outline: 3px solid var(--verde-forte);
+  outline-offset: 3px;
+}
+
+/* Classe de acessibilidade: visível apenas para leitores de tela */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.pagina {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* --------------------------------------------------------------------------
+   Temas de cor por atividade (aplicados no container do cabeçalho/atividade)
+   -------------------------------------------------------------------------- */
+.tema-azul {
+  --tema-forte: var(--azul-forte);
+  --tema-texto: var(--azul-escuro);
+  --tema-botao: var(--azul-forte);
+  --tema-botao-hover: var(--azul-escuro);
+  --tema-botao-ativo: var(--azul-ativo);
+  --tema-claro: var(--azul-claro);
+  --tema-borda: var(--azul-borda);
+  --tema-trilha: var(--azul-trilha);
+}
+
+.tema-verde {
+  --tema-forte: var(--verde-forte);
+  --tema-texto: var(--verde-escuro);
+  --tema-botao: var(--verde-forte);
+  --tema-botao-hover: var(--verde-escuro);
+  --tema-botao-ativo: var(--verde-ativo);
+  --tema-claro: var(--verde-claro);
+  --tema-borda: var(--verde-borda);
+  --tema-trilha: var(--verde-trilha);
+}
+
+.tema-coral {
+  --tema-forte: var(--coral-destaque);
+  --tema-texto: var(--coral-forte);
+  --tema-botao: var(--coral-forte);
+  --tema-botao-hover: var(--coral-escuro);
+  --tema-botao-ativo: var(--coral-ativo);
+  --tema-claro: var(--coral-claro);
+  --tema-borda: var(--coral-borda);
+  --tema-trilha: var(--coral-trilha);
+}
+
+/* --------------------------------------------------------------------------
+   Cabeçalho e controles persistentes de acessibilidade
+   -------------------------------------------------------------------------- */
+.cabecalho {
+  width: 100%;
+  background-color: var(--cor-cartao);
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.pular-conteudo {
+  position: absolute;
+  left: -9999px;
+  top: 1rem;
+  z-index: 50;
+  border-radius: 0.5rem;
+  background-color: var(--verde-forte);
+  color: var(--cor-cartao);
+  padding: 0.5rem 1rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.pular-conteudo:focus {
+  left: 1rem;
+}
+
+.cabecalho-interno {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 0.65rem 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.cabecalho-esquerda {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.marca-icone {
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+}
+
+.marca-nome {
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--cor-texto);
+  white-space: nowrap;
+}
+
+.btn-voltar-menu {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 42px;
+  padding: 0.4rem 0.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--cor-borda);
+  background-color: var(--cor-papel);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--cor-texto);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-voltar-menu:hover {
+  border-color: var(--tema-forte, var(--verde-forte));
+  background-color: var(--tema-claro, var(--verde-claro));
+}
+
+.divisor-cabecalho {
+  display: none;
+  width: 1px;
+  height: 1.25rem;
+  background-color: var(--cor-borda);
+}
+
+.titulo-atividade-cabecalho {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.titulo-atividade-cabecalho span {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--tema-texto, var(--cor-texto));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.icone-mini {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+}
+
+.controles-acessibilidade {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.grupo-texto {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 0.75rem;
+  border: 1px solid var(--cor-borda);
+  background-color: var(--cor-papel);
+  padding: 2px;
+}
+
+.btn-ajuste-texto {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 42px;
+  min-height: 38px;
+  padding: 0 0.5rem;
+  border: none;
+  border-radius: 0.55rem;
+  background: transparent;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--cor-texto);
+  white-space: nowrap;
+  transition: background-color 0.15s ease;
+}
+
+.btn-ajuste-texto:hover:not(:disabled) {
+  background-color: var(--cor-cartao);
+}
+
+.btn-ajuste-texto:disabled {
+  opacity: 0.4;
+}
+
+.rotulo-texto {
+  padding: 0 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--cor-texto-secundario);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.btn-audio-global {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 42px;
+  padding: 0.45rem 0.85rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--cor-borda);
+  background-color: var(--cor-papel);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--cor-texto);
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-audio-global:hover {
+  border-color: var(--verde-forte);
+  background-color: var(--verde-claro);
+}
+
+.btn-audio-global.audio-ativo {
+  border-color: var(--verde-forte);
+  background-color: var(--verde-claro);
+  color: var(--verde-escuro);
+}
+
+.btn-audio-global.audio-ativo:hover {
+  background-color: var(--verde-trilha);
+}
+
+.icone-inline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.icone-inline svg,
+.icone-sm {
+  width: 1rem;
+  height: 1rem;
+  display: block;
+}
+
+.icone-md {
+  width: 1.25rem;
+  height: 1.25rem;
+  display: block;
+  flex-shrink: 0;
+}
+
+.icone-lg {
+  width: 1.5rem;
+  height: 1.5rem;
+  display: block;
+  flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Estrutura principal e Tela Inicial
+   -------------------------------------------------------------------------- */
+.conteudo-principal {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.container-inicio {
+  width: 100%;
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 2rem;
+}
+
+.introducao-inicio {
+  max-width: 48rem;
+}
+
+.etiqueta-topo {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--verde-forte);
+}
+
+.titulo-principal {
+  margin-top: 0.4rem;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--cor-texto);
+  text-wrap: balance;
+}
+
+.subtitulo-inicio {
+  margin-top: 0.65rem;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--cor-texto-secundario);
+}
+
+.divisoria {
+  border: 0;
+  border-top: 1px solid var(--cor-borda);
+  margin: 1.35rem 0;
+}
+
+.grade-atividades {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+/* Cartão colorido suave com bloco interno de ilustração no tom claro padrão */
+.cartao-atividade {
+  display: flex;
+  flex-direction: column;
+  border-radius: 1rem;
+  border: 1px solid var(--tema-borda);
+  background-color: var(--tema-claro);
+  padding: 1.4rem;
+  box-shadow: 0 2px 6px rgba(38, 50, 56, 0.05);
+  transition: transform 0.2s ease;
+}
+
+.cartao-atividade:hover {
+  transform: translateY(-2px);
+}
+
+.quadro-ilustracao-inicio {
+  margin-bottom: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.75rem;
+  border: 1px solid var(--cor-borda);
+  background-color: var(--cor-cartao);
+  padding: 1rem;
+}
+
+.ilustracao-cartao {
+  width: 8rem;
+  height: 6rem;
+  display: block;
+}
+
+.metadados-atividade {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--cor-texto-secundario);
+  font-variant-numeric: tabular-nums;
+}
+
+.numero-atividade {
+  font-weight: 600;
+  color: var(--tema-texto);
+}
+
+.selo-concluida {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-weight: 600;
+  color: var(--ocre-texto);
+}
+
+.titulo-cartao {
+  margin-top: 0.45rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--cor-texto);
+}
+
+.descricao-cartao {
+  margin-top: 0.5rem;
+  flex: 1;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--cor-texto-secundario);
+}
+
+.btn-primario-tema {
+  margin-top: 1.4rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 50px;
+  width: 100%;
+  padding: 0.75rem 1.25rem;
+  border: none;
+  border-radius: 0.75rem;
+  background-color: var(--tema-botao);
+  color: var(--cor-cartao);
+  font-size: 0.98rem;
+  font-weight: 600;
+  transition: background-color 0.15s ease;
+}
+
+.btn-primario-tema:hover:not(:disabled) {
+  background-color: var(--tema-botao-hover);
+}
+
+.btn-primario-tema:active:not(:disabled) {
+  background-color: var(--tema-botao-ativo);
+}
+
+.btn-primario-tema:disabled {
+  opacity: 0.45;
+}
+
+.bloco-orientacao {
+  margin-top: 2rem;
+  border-radius: 1rem;
+  border: 1px solid var(--ocre-borda);
+  background-color: rgba(251, 244, 225, 0.75);
+  padding: 1rem 1.25rem;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--cor-texto);
+}
+
+.bloco-orientacao .destaque-ocre {
+  font-weight: 700;
+  color: var(--ocre-texto);
+}
+
+/* --------------------------------------------------------------------------
+   Estrutura comum dos minijogos
+   -------------------------------------------------------------------------- */
+.container-atividade {
+  width: 100%;
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 0.9rem 1rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.area-progresso {
+  margin-bottom: 0.85rem;
+}
+
+.cabecalho-progresso {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.4rem;
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.texto-progresso {
+  font-weight: 700;
+  color: var(--tema-texto);
+}
+
+.percentual-progresso {
+  color: var(--cor-texto-secundario);
+}
+
+.barra-progresso-trilha {
+  width: 100%;
+  height: 0.625rem;
+  border-radius: 999px;
+  background-color: var(--tema-trilha);
+  overflow: hidden;
+}
+
+.barra-progresso-preenchimento {
+  height: 100%;
+  border-radius: 999px;
+  background-color: var(--tema-forte);
+  transition: width 0.3s ease;
+}
+
+.cartao-caderno {
+  background-color: var(--cor-cartao);
+  border: 1px solid var(--cor-borda);
+  border-radius: 1rem;
+  box-shadow: 0 2px 6px rgba(38, 50, 56, 0.05);
+  padding: 1rem;
+}
+
+.instrucao-questao {
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--cor-texto);
+}
+
+.area-estimulo {
+  margin-top: 0.9rem;
+}
+
+.acoes-secundarias {
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--cor-divisoria-suave);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.btn-ouvir-principal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 46px;
+  width: 100%;
+  padding: 0.6rem 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--cor-borda);
+  background-color: var(--cor-papel);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--cor-texto);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-ouvir-principal:hover {
+  border-color: var(--tema-forte);
+  background-color: var(--tema-claro);
+}
+
+.btn-ouvir-principal .icone-tema {
+  color: var(--tema-texto);
+}
+
+.status-audio-desligado {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--cor-texto-secundario);
+}
+
+.btn-dica {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 46px;
+  width: 100%;
+  padding: 0.6rem 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--ocre-borda);
+  background-color: rgba(251, 244, 225, 0.6);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--cor-texto);
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-dica:hover,
+.btn-dica.ativa {
+  border-color: var(--ocre-destaque);
+  background-color: var(--ocre-claro);
+}
+
+.icone-ocre {
+  color: var(--ocre-texto);
+}
+
+.aviso-leitura {
+  margin-top: 0.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--cor-borda);
+  background-color: var(--cor-papel);
+  padding: 0.55rem 0.9rem;
+  font-size: 0.86rem;
+  color: var(--cor-texto-secundario);
+}
+
+.caixa-dica {
+  margin-top: 0.9rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--ocre-destaque);
+  background-color: var(--ocre-claro);
+  padding: 0.8rem 1rem;
+  font-size: 0.92rem;
+  color: var(--cor-texto);
+}
+
+.titulo-dica {
+  font-weight: 700;
+  color: var(--ocre-texto);
+}
+
+.texto-dica {
+  margin-top: 0.15rem;
+  line-height: 1.55;
+}
+
+/* --------------------------------------------------------------------------
+   Áreas de estímulo específicas de cada minijogo
+   -------------------------------------------------------------------------- */
+.quadro-estimulo-suave {
+  border-radius: 0.75rem;
+  border: 1px solid var(--tema-borda);
+  background-color: var(--tema-claro);
+  padding: 1rem;
+}
+
+.estimulo-flex {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.moldura-ilustracao {
+  border-radius: 0.75rem;
+  border: 1px solid var(--cor-borda);
+  background-color: var(--cor-cartao);
+  padding: 0.65rem;
+  flex-shrink: 0;
+}
+
+.ilustracao-estimulo {
+  width: 7rem;
+  height: 5rem;
+  display: block;
+}
+
+.estimulo-texto {
+  text-align: center;
+  max-width: 24rem;
+}
+
+.rotulo-estimulo {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--tema-texto);
+}
+
+.texto-apoio-estimulo {
+  margin-top: 0.3rem;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: var(--cor-texto);
+}
+
+.texto-apoio-suave {
+  margin-top: 0.3rem;
+  font-size: 0.88rem;
+  color: var(--cor-texto-secundario);
+}
+
+.palavra-grande {
+  margin-top: 0.25rem;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--cor-texto);
+  line-height: 1.25;
+}
+
+.letra-destacada {
+  display: inline-block;
+  border-radius: 0.375rem;
+  background-color: var(--cor-cartao);
+  padding: 0 0.35rem;
+  color: var(--azul-escuro);
+  text-decoration: underline;
+  text-decoration-color: var(--azul-forte);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.guia-silabas {
+  margin-top: 0.4rem;
+  font-size: 0.92rem;
+  color: var(--cor-texto);
+}
+
+.guia-silabas strong {
+  color: var(--tema-texto);
+  letter-spacing: 0.04em;
+}
+
+/* Monte a palavra: espaços das sílabas */
+.espacos-palavra {
+  margin-top: 0.6rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.sinal-mais {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--cor-texto-secundario);
+}
+
+.espaco-vazio {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 76px;
+  min-height: 54px;
+  padding: 0.45rem 0.85rem;
+  border-radius: 0.75rem;
+  border: 2px dashed #8DB7AA;
+  background-color: rgba(255, 253, 248, 0.85);
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--cor-texto-secundario);
+  font-variant-numeric: tabular-nums;
+}
+
+.btn-silaba-montada {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 76px;
+  min-height: 54px;
+  padding: 0.45rem 0.85rem;
+  border-radius: 0.75rem;
+  border: 2px solid var(--verde-forte);
+  background-color: var(--cor-cartao);
+  font-size: 1.28rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--cor-texto);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-silaba-montada:hover:not(:disabled) {
+  border-color: var(--coral-destaque);
+  background-color: var(--coral-claro);
+}
+
+.btn-silaba-montada:disabled {
+  color: var(--verde-escuro);
+}
+
+.instrucao-retirar {
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--cor-texto-secundario);
+}
+
+/* Leitura do cotidiano: cartão de documento com alto contraste */
+.documento-cotidiano {
+  overflow: hidden;
+  border-radius: 0.75rem;
+  border: 1px solid var(--tema-borda);
+  background-color: var(--cor-cartao);
+}
+
+.documento-cabecalho {
+  border-bottom: 1px solid var(--tema-borda);
+  background-color: var(--tema-claro);
+  padding: 0.6rem 1rem;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--tema-texto);
+}
+
+.documento-corpo {
+  padding: 1rem;
+  background-color: var(--cor-cartao);
+}
+
+.documento-corpo.estilo-recado {
+  background-color: rgba(251, 244, 225, 0.45);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(1.75rem - 1px),
+    rgba(221, 216, 205, 0.55) calc(1.75rem - 1px),
+    rgba(221, 216, 205, 0.55) 1.75rem
+  );
+  background-position: 0 0.35rem;
+}
+
+.documento-corpo.estilo-lista {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(1.75rem - 1px),
+    rgba(221, 216, 205, 0.55) calc(1.75rem - 1px),
+    rgba(221, 216, 205, 0.55) 1.75rem
+  );
+  background-position: 0 0.35rem;
+}
+
+.documento-conteudo-flex {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.documento-texto {
+  flex: 1;
+}
+
+.documento-titulo {
+  font-size: 1.12rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--cor-texto);
+}
+
+.documento-linhas {
+  margin-top: 0.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--cor-texto);
+}
+
+.documento-lista {
+  margin-top: 0.65rem;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--cor-texto);
+}
+
+.documento-lista li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.ponto-lista {
+  margin-top: 0.6rem;
+  width: 0.38rem;
+  height: 0.38rem;
+  border-radius: 999px;
+  background-color: var(--coral-destaque);
+  flex-shrink: 0;
+}
+
+.ilustracao-documento {
+  width: 6rem;
+  height: 5rem;
+  align-self: center;
+  flex-shrink: 0;
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   Opções de resposta + botões separados de alto-falante
+   -------------------------------------------------------------------------- */
+.secao-respostas {
+  margin-top: 1rem;
+}
+
+.grade-opcoes-letras {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.65rem;
+}
+
+.grade-opcoes-silabas {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.65rem;
+}
+
+.lista-alternativas {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+/* Par de botões irmãos: opção clicável à esquerda + alto-falante separado à direita */
+.par-opcao {
+  display: flex;
+  align-items: stretch;
+  gap: 0.5rem;
+}
+
+.btn-opcao-letra {
+  flex: 1;
+  min-height: 58px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.75rem 1rem;
+  border-radius: 1rem;
+  border: 2px solid var(--cor-borda);
+  background-color: var(--cor-cartao);
+  color: var(--cor-texto);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-opcao-letra:hover:not(:disabled) {
+  border-color: var(--tema-forte);
+  background-color: var(--tema-claro);
+}
+
+.btn-opcao-letra:disabled {
+  opacity: 0.5;
+}
+
+.texto-letra {
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.btn-opcao-silaba {
+  flex: 1;
+  min-height: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1rem;
+  border-radius: 1rem;
+  border: 2px solid var(--cor-borda);
+  background-color: var(--cor-cartao);
+  font-size: 1.32rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--cor-texto);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-opcao-silaba:hover:not(:disabled) {
+  border-color: var(--tema-forte);
+  background-color: var(--tema-claro);
+}
+
+.btn-opcao-silaba.usada {
+  border-style: dashed;
+  border-color: var(--verde-borda);
+  background-color: rgba(230, 242, 238, 0.55);
+  color: rgba(77, 91, 98, 0.65);
+}
+
+.etiqueta-escolhida {
+  margin-top: 0.15rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: normal;
+  color: var(--cor-texto-secundario);
+}
+
+.btn-alternativa {
+  flex: 1;
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 1rem;
+  border: 2px solid var(--cor-borda);
+  background-color: var(--cor-cartao);
+  text-align: left;
+  color: var(--cor-texto);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-alternativa:hover:not(:disabled) {
+  border-color: var(--tema-forte);
+  background-color: var(--tema-claro);
+}
+
+.btn-alternativa:disabled {
+  opacity: 0.5;
+}
+
+.alternativa-conteudo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.marcador-alternativa {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--coral-borda);
+  background-color: var(--coral-claro);
+  color: var(--coral-forte);
+  font-size: 0.88rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.texto-alternativa {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+/* Estados visuais de acerto e erro com palavras e ícones */
+.btn-opcao-letra.correta {
+  opacity: 1;
+  border-color: var(--azul-forte);
+  background-color: var(--azul-claro);
+  color: var(--azul-escuro);
+}
+
+.btn-alternativa.correta {
+  opacity: 1;
+  border-color: var(--verde-forte);
+  background-color: var(--verde-claro);
+  color: var(--verde-escuro);
+}
+
+.btn-alternativa.correta .marcador-alternativa {
+  border-color: var(--verde-forte);
+  background-color: var(--verde-forte);
+  color: var(--cor-cartao);
+}
+
+.btn-opcao-letra.incorreta,
+.btn-alternativa.incorreta {
+  border-color: var(--coral-destaque);
+  background-color: var(--coral-claro);
+  color: var(--coral-forte);
+}
+
+.btn-alternativa.incorreta .marcador-alternativa {
+  border-color: var(--coral-forte);
+  background-color: var(--coral-forte);
+  color: var(--cor-cartao);
+}
+
+.selo-status-opcao {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* Botão separado de alto-falante (apenas ícone, área de toque confortável) */
+.btn-ouvir-opcao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 52px;
+  min-height: 54px;
+  padding: 0 0.75rem;
+  border-radius: 1rem;
+  border: 2px solid var(--cor-borda);
+  background-color: var(--cor-cartao);
+  color: var(--tema-texto);
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-ouvir-opcao:hover:not(:disabled) {
+  border-color: var(--tema-forte);
+  background-color: var(--tema-claro);
+}
+
+.btn-ouvir-opcao.falando {
+  border-color: var(--tema-forte);
+  background-color: var(--tema-claro);
+  color: var(--tema-texto);
+}
+
+.btn-ouvir-opcao:disabled {
+  border-color: var(--cor-borda);
+  background-color: rgba(242, 237, 225, 0.75);
+  color: rgba(77, 91, 98, 0.55);
+}
+
+/* Ações Limpar + Conferir palavra (Monte a palavra) */
+.acoes-montagem {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.btn-secundario {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 50px;
+  padding: 0.65rem 1.25rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--cor-borda);
+  background-color: var(--cor-cartao);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--cor-texto);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-secundario:hover:not(:disabled) {
+  border-color: var(--coral-destaque);
+  background-color: var(--coral-claro);
+}
+
+.btn-secundario:disabled {
+  opacity: 0.45;
+}
+
+.btn-conferir {
+  margin-top: 0;
+  flex: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Área reservada de retorno (feedback) e botão Próxima questão
+   -------------------------------------------------------------------------- */
+.secao-retorno {
+  margin-top: 1rem;
+  min-height: 100px;
+}
+
+.retorno-aguardando {
+  border-radius: 1rem;
+  border: 1px dashed var(--cor-borda);
+  background-color: rgba(255, 253, 248, 0.7);
+  padding: 0.85rem 1.15rem;
+  font-size: 0.9rem;
+  color: var(--cor-texto-secundario);
+}
+
+.caixa-retorno {
+  border-radius: 1rem;
+  border: 1px solid var(--verde-forte);
+  background-color: var(--verde-claro);
+  padding: 1rem;
+}
+
+.caixa-retorno.incorreto {
+  border-color: var(--coral-destaque);
+  background-color: var(--coral-claro);
+}
+
+.retorno-flex {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.retorno-corpo {
+  flex: 1;
+}
+
+.retorno-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.retorno-titulo {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--verde-escuro);
+}
+
+.caixa-retorno.incorreto .retorno-titulo {
+  color: var(--coral-forte);
+}
+
+.icone-retorno-correto {
+  color: var(--verde-forte);
+  margin-top: 0.1rem;
+}
+
+.icone-retorno-erro {
+  color: var(--coral-forte);
+  margin-top: 0.1rem;
+}
+
+.ponto-conquistado {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ocre-texto);
+}
+
+.retorno-mensagem {
+  margin-top: 0.2rem;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: var(--cor-texto);
+}
+
+.btn-ver-dica-retorno {
+  margin-top: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 42px;
+  padding: 0.5rem 0.95rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--ocre-destaque);
+  background-color: var(--ocre-claro);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--cor-texto);
+  transition: background-color 0.15s ease;
+}
+
+.btn-ver-dica-retorno:hover {
+  background-color: var(--ocre-hover);
+}
+
+.area-avancar {
+  margin-top: 0.9rem;
+}
+
+.btn-avancar {
+  margin-top: 0;
+  min-height: 48px;
+}
+
+/* --------------------------------------------------------------------------
+   Tela de Conclusão e Recompensa
+   -------------------------------------------------------------------------- */
+.container-conclusao {
+  width: 100%;
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 1.75rem 1rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.cartao-conclusao {
+  padding: 1.5rem;
+}
+
+.faixa-recompensa {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--ocre-borda);
+  background-color: var(--ocre-claro);
+  padding: 1.25rem;
+  text-align: center;
+}
+
+.selo-recompensa-svg {
+  width: 6rem;
+  height: 6rem;
+  flex-shrink: 0;
+  display: block;
+}
+
+.etiqueta-recompensa {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ocre-texto);
+}
+
+.titulo-conclusao {
+  margin-top: 0.4rem;
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--cor-texto);
+}
+
+.texto-conclusao {
+  margin-top: 0.5rem;
+  font-size: 0.96rem;
+  line-height: 1.6;
+  color: var(--cor-texto);
+}
+
+.acoes-conclusao {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.acoes-conclusao .btn-primario-tema {
+  margin-top: 0;
+}
+
+.btn-voltar-grande {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 50px;
+  padding: 0.75rem 1.35rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--cor-borda);
+  background-color: var(--cor-papel);
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--cor-texto);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-voltar-grande:hover {
+  border-color: var(--cor-texto);
+  background-color: #EFE9DB;
+}
+
+.outras-atividades {
+  margin-top: 1.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--cor-borda);
+}
+
+.titulo-outras {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--cor-texto);
+}
+
+.grade-outras {
+  margin-top: 0.9rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+
+.btn-outra-atividade {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 64px;
+  padding: 0.9rem 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--tema-borda);
+  background-color: var(--tema-claro);
+  text-align: left;
+  transition: border-color 0.15s ease;
+}
+
+.btn-outra-atividade:hover {
+  border-color: var(--tema-forte);
+}
+
+.outra-atividade-info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.outra-atividade-titulo {
+  font-weight: 700;
+  color: var(--tema-texto);
+}
+
+.outra-atividade-qtd {
+  font-size: 0.84rem;
+  color: var(--cor-texto-secundario);
+}
+
+.seta-tema {
+  color: var(--tema-texto);
+}
+
+/* --------------------------------------------------------------------------
+   Rodapé discreto
+   -------------------------------------------------------------------------- */
+.rodape {
+  margin-top: auto;
+  width: 100%;
+  border-top: 1px solid var(--cor-borda);
+  background-color: rgba(242, 237, 225, 0.7);
+}
+
+.rodape-interno {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 1.15rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.4rem;
+  font-size: 0.84rem;
+  color: var(--cor-texto-secundario);
+}
+
+.rodape-marca {
+  font-weight: 600;
+  color: var(--cor-texto);
+}
+
+/* --------------------------------------------------------------------------
+   Responsividade (tablet e desktop)
+   -------------------------------------------------------------------------- */
+@media (min-width: 640px) {
+  .cabecalho-interno {
+    padding: 0.75rem 1.5rem;
+  }
+
+  .marca-icone {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  .marca-nome {
+    font-size: 1.15rem;
+  }
+
+  .divisor-cabecalho {
+    display: inline-block;
+  }
+
+  .container-inicio {
+    padding: 2.5rem 1.5rem 2.75rem;
+  }
+
+  .titulo-principal {
+    font-size: 2.25rem;
+  }
+
+  .divisoria {
+    margin: 1.75rem 0;
+  }
+
+  .container-atividade {
+    padding: 1.5rem 1.5rem 2rem;
+  }
+
+  .cartao-caderno {
+    padding: 1.5rem;
+  }
+
+  .instrucao-questao {
+    font-size: 1.24rem;
+  }
+
+  .quadro-estimulo-suave {
+    padding: 1.4rem;
+  }
+
+  .estimulo-flex {
+    flex-direction: row;
+    justify-content: center;
+    gap: 2rem;
+  }
+
+  .estimulo-texto {
+    text-align: left;
+  }
+
+  .espacos-palavra {
+    justify-content: flex-start;
+  }
+
+  .ilustracao-estimulo {
+    width: 8rem;
+    height: 6rem;
+  }
+
+  .palavra-grande {
+    font-size: 2.35rem;
+  }
+
+  .acoes-secundarias {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .btn-ouvir-principal,
+  .btn-dica {
+    width: auto;
+  }
+
+  .grade-opcoes-letras {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.85rem;
+  }
+
+  .btn-opcao-letra {
+    min-height: 76px;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .texto-letra {
+    font-size: 1.75rem;
+  }
+
+  .grade-opcoes-silabas.colunas-2 {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.85rem;
+  }
+
+  .grade-opcoes-silabas.colunas-3 {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.85rem;
+  }
+
+  .btn-opcao-silaba {
+    min-height: 66px;
+  }
+
+  .acoes-montagem {
+    flex-direction: row;
+  }
+
+  .documento-conteudo-flex {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+
+  .ilustracao-documento {
+    align-self: flex-start;
+  }
+
+  .btn-avancar {
+    width: auto;
+  }
+
+  .cartao-conclusao {
+    padding: 2.25rem;
+  }
+
+  .faixa-recompensa {
+    flex-direction: row;
+    text-align: left;
+  }
+
+  .titulo-conclusao {
+    font-size: 1.9rem;
+  }
+
+  .acoes-conclusao {
+    flex-direction: row;
+  }
+
+  .acoes-conclusao .btn-primario-tema {
+    width: auto;
+  }
+
+  .grade-outras {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .rodape-interno {
+    padding: 1.25rem 1.5rem;
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+@media (min-width: 768px) {
+  .grade-atividades {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Respeita preferência de movimento reduzido do dispositivo */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

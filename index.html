@@ -15,9 +15,82 @@
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <div class="pagina">
+      <!-- Região invisível para leitores de tela anunciarem mudanças de tela e ajustes -->
+      <div id="anuncio-acessivel" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+      <!-- Cabeçalho fixo com marca/navegação e controles únicos de acessibilidade -->
+      <header class="cabecalho">
+        <a href="#conteudo-principal" class="pular-conteudo">
+          Pular para o conteúdo principal
+        </a>
+
+        <div class="cabecalho-interno">
+          <!-- Lado esquerdo: marca na tela inicial ou botão Voltar + nome da atividade -->
+          <div id="cabecalho-esquerda" class="cabecalho-esquerda"></div>
+
+          <!-- Lado direito: único local persistente para tamanho do texto e áudio -->
+          <div
+            role="region"
+            aria-label="Opções de acessibilidade"
+            class="controles-acessibilidade"
+          >
+            <div class="grupo-texto">
+              <button
+                type="button"
+                id="btn-diminuir-texto"
+                class="btn-ajuste-texto"
+                aria-label="Diminuir tamanho do texto"
+                title="Diminuir tamanho do texto"
+              >
+                A−
+              </button>
+              <span id="rotulo-tamanho-texto" class="rotulo-texto" aria-live="polite">
+                Texto
+              </span>
+              <button
+                type="button"
+                id="btn-aumentar-texto"
+                class="btn-ajuste-texto"
+                aria-label="Aumentar tamanho do texto"
+                title="Aumentar tamanho do texto"
+              >
+                A+
+              </button>
+            </div>
+
+            <button
+              type="button"
+              id="btn-alternar-audio"
+              class="btn-audio-global"
+              aria-pressed="true"
+              aria-label="Desligar áudio"
+            >
+              <span id="icone-audio-global" class="icone-inline" aria-hidden="true"></span>
+              <span id="texto-audio-global">Desligar áudio</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Área principal: o script.js alterna o conteúdo entre início, atividade e conclusão -->
+      <main id="conteudo-principal" class="conteudo-principal" tabindex="-1"></main>
+
+      <!-- Rodapé discreto, sem repetir botões de acessibilidade -->
+      <footer class="rodape">
+        <div class="rodape-interno">
+          <p class="rodape-marca">Palavra em Jogo</p>
+          <p class="rodape-texto">
+            Caderno de prática de leitura e escrita em português do Brasil · Sem cadastro e sem
+            limite de tentativas.
+          </p>
+        </div>
+      </footer>
+    </div>
+
+    <script src="./script.js" defer></script>
   </body>
 </html>
