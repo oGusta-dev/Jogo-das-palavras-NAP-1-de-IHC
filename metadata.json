@@ -1,6 +1,0 @@
-{
-  "name": "Palavra em Jogo",
-  "description": "Protótipo web de alfabetização inicial e funcional em português do Brasil com atividades de som inicial, formação de palavras por sílabas e leitura do cotidiano.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
